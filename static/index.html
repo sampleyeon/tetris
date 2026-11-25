@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>BLOCK DROP — Tetris</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/game.js" defer></script>
+</head>
+<body data-state="start">
+  <main class="app-shell">
+    <header class="topbar"><a class="brand" href="/" aria-label="BLOCK DROP 홈"><span class="brand-mark">▦</span> BLOCK<span>DROP</span></a><span class="edition">CLASSIC ARCADE · 01</span></header>
+    <section class="game-layout" aria-label="테트리스 게임">
+      <aside class="rail left-rail"><div class="eyebrow">YOUR RUN</div><div class="stat-card"><span class="stat-label">SCORE</span><strong id="score">0</strong></div><div class="stat-card"><span class="stat-label">LEVEL</span><strong id="level">1</strong></div><div class="stat-card"><span class="stat-label">LINES</span><strong id="lines">0</strong></div><div class="mini-tip"><span class="tip-icon">✦</span><p>Clear lines.<br>Chase your high score.</p></div></aside>
+      <div class="board-wrap"><div class="board-label"><span>THE GRID</span><span class="live-dot"></span><span>10 × 20</span></div><div class="board-frame"><canvas id="board" width="300" height="600" aria-label="테트리스 보드"></canvas>
+        <section class="overlay" data-screen="start"><div class="overlay-content"><div class="kicker">READY WHEN YOU ARE</div><h1>ONE MORE<br><em>ROUND.</em></h1><p>Just one more line. You know how it goes.</p><button id="start" class="primary-btn">START GAME <span>→</span></button><div class="overlay-hint">PRESS ENTER TO START</div></div></section>
+        <section class="overlay" data-screen="paused" hidden><div class="overlay-content compact"><div class="pause-symbol">Ⅱ</div><div class="kicker">TAKE YOUR TIME</div><h2>PAUSED</h2><p>The blocks can wait.</p><button id="resume" class="primary-btn">RESUME <span>→</span></button><div class="overlay-hint">PRESS P OR ESC TO RESUME</div></div></section>
+        <section class="overlay" data-screen="over" hidden><div class="overlay-content compact"><div class="kicker">THAT'S THE WAY IT STACKS</div><h2>GAME<br><em>OVER.</em></h2><p>Final score <strong id="final-score">0</strong></p><button id="again" class="primary-btn">PLAY AGAIN <span>↻</span></button><div class="overlay-hint">PRESS ENTER TO PLAY AGAIN</div></div></section>
+      </div><div class="board-foot"><span>STACK SMART. STAY SHARP.</span><span>© BLOCK DROP</span></div></div>
+      <aside class="rail right-rail"><div class="eyebrow">UP NEXT</div><div class="next-card"><canvas id="next" width="120" height="96" aria-label="다음 블록"></canvas><span>NEXT PIECE</span></div><div class="controls"><div class="eyebrow">CONTROLS</div><div class="control-row"><span class="keys"><kbd>←</kbd><kbd>→</kbd></span><span>Move</span></div><div class="control-row"><span class="keys"><kbd>↑</kbd></span><span>Rotate</span></div><div class="control-row"><span class="keys"><kbd>↓</kbd></span><span>Soft drop</span></div><div class="control-row"><span class="keys"><kbd>SPACE</kbd></span><span>Hard drop</span></div><div class="control-row"><span class="keys"><kbd>P</kbd></span><span>Pause</span></div><button id="restart" class="restart-btn" type="button">↻ <span>RESTART RUN</span></button></div></aside>
+    </section>
+    <footer class="mobile-controls" aria-label="터치 컨트롤"><button data-action="left" aria-label="왼쪽">←</button><button data-action="rotate" aria-label="회전">↻</button><button data-action="right" aria-label="오른쪽">→</button><button data-action="down" aria-label="아래">↓</button><button data-action="drop" aria-label="하드 드롭">DROP</button></footer>
+  </main>
+</body>
+</html>
